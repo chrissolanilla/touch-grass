@@ -57,9 +57,9 @@ export function walker(map: Map) {
       render(_, args) {
         // Build the local frame in double precision before uploading floats to the GPU.
         const p = MercatorCoordinate.fromLngLat(map.getCenter());
-        const size = p.meterInMercatorCoordinateUnits() * 3;
+        const size = p.meterInMercatorCoordinateUnits() * 4.2;
         camera.projectionMatrix
-          .fromArray(args.modelViewProjectionMatrix)
+          .fromArray(args.defaultProjectionData.mainMatrix)
           .multiply(new T.Matrix4().makeTranslation(p.x, p.y, 0))
           .scale(new T.Vector3(size, -size, size))
           .multiply(new T.Matrix4().makeRotationX(Math.PI / 2));
