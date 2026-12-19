@@ -3,14 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Touch Grass • Central Park</title>
+    <title>Touch Grass • World</title>
+    <link rel="stylesheet" href="app.css" />
     <link rel="stylesheet" href="park.css" />
     <script type="module" src="app.js"></script>
   </head>
   <body>
-    <canvas aria-label="Central Park illustrated map, north up"></canvas>
+    <div id="world"></div>
+    <div id="credit">
+      <a href="https://openfreemap.org">OpenFreeMap</a> · © OpenMapTiles ·
+      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+    </div>
     <header>
-      <strong>✳ Touch Grass</strong><button id="mode">Use GPS</button>
+      <strong>✳ Touch Grass</strong><button id="debug">Debug</button
+      ><button id="mode">Use GPS</button>
     </header>
     <aside>
       <span id="balance"></span
@@ -18,6 +24,11 @@
         <option value="">Nearest stop</option>
       </select>
     </aside>
+    <section hidden id="tools">
+      <button id="near">+ 12 m east</button
+      ><button id="far">+ 55 m north</button><button id="clear">Clear</button>
+    </section>
+    <output id="error"></output>
     <footer>
       <small id="status"></small>
       <h2 id="place"></h2>

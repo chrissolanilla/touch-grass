@@ -12,7 +12,7 @@ body {
   overflow: hidden;
   background: #a3d89b;
 }
-canvas {
+#world {
   position: fixed;
   inset: 0;
   touch-action: none;
@@ -46,7 +46,7 @@ strong {
 aside {
   top: 69px;
 }
-span,
+#balance,
 button,
 select,
 footer,
@@ -59,7 +59,7 @@ dialog {
   color: inherit;
   font: bold 14px system-ui;
 }
-span,
+#balance,
 select {
   font-size: 12px;
 }
@@ -67,7 +67,7 @@ select {
   max-width: 48%;
 }
 footer {
-  bottom: max(18px, env(safe-area-inset-bottom));
+  bottom: max(32px, env(safe-area-inset-bottom));
   padding: 16px;
   transform: translateX(-50%) rotate(-0.5deg);
 }
@@ -121,4 +121,53 @@ video {
   border-radius: 12px;
   margin-bottom: 8px;
   touch-action: pan-x;
+}
+#world {
+  position: fixed !important;
+  cursor: crosshair;
+}
+#credit {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  background: #ffffffdf;
+  font-size: 11px;
+  padding: 3px;
+}
+#credit a {
+  color: inherit;
+}
+.pin {
+  background: #ffcd47;
+  border: 3px solid var(--ink);
+  border-radius: 50% 50% 4px 50%;
+  font: bold 23px system-ui;
+  text-align: center;
+  width: 35px;
+  height: 35px;
+  pointer-events: none;
+}
+#tools,
+#error {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 119px;
+  white-space: nowrap;
+}
+#error {
+  top: 175px;
+  background: #fff9df;
+  font-size: 13px;
+}
+#tools button {
+  font-size: 12px;
+}
+#world .maplibregl-canvas {
+  touch-action: none;
+}
+@media (max-width: 390px) {
+  strong {
+    font-size: 18px;
+  }
 }
