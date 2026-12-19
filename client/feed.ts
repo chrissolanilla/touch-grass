@@ -1,13 +1,13 @@
-import { spend } from "./game.js";
-export function connectFeed(bag, notify) {
-  const video = document.querySelector("video"),
-    dialog = document.querySelector("dialog"),
-    picker = document.querySelector("input");
+import { spend, type Bag } from "./game.js";
+export function connectFeed(bag: Bag, notify: (message: string) => void) {
+  const video = document.querySelector("video")!,
+    dialog = document.querySelector("dialog")!,
+    picker = document.querySelector("input")!;
   let clips = ["bloom.webm", "orbit.webm", "sunset.webm"],
     index = -1,
     shared = false,
     busy = false;
-  const next = document.querySelector("#next");
+  const next = document.querySelector<HTMLButtonElement>("#next")!;
   fetch("/api/clips")
     .then((r) => r.json())
     .then((files) => {
@@ -39,22 +39,24 @@ export function connectFeed(bag, notify) {
       notify("Could not play that clip. No charge.");
     });
   }
-  document.querySelector("#watch").onclick = next.onclick = play;
-  document.querySelector("#close").onclick = () => dialog.close();
+  document.querySelector<HTMLButtonElement>("#watch")!.onclick = next.onclick =
+    play;
+  document.querySelector<HTMLButtonElement>("#close")!.onclick = () =>
+    dialog.close();
   dialog.onclose = () => {
     busy = false;
     video.pause();
   };
-  let start;
+  let start = 0;
   video.ontouchstart = (e) => (start = e.touches[0].clientY);
   video.ontouchend = (e) => {
     if (start - e.changedTouches[0].clientY > 55) play();
   };
-  const upload = document.querySelector("#upload");
+  const upload = document.querySelector<HTMLButtonElement>("#upload")!;
   upload.onclick = () =>
     bag.posts ? picker.click() : notify("Gather at a flag to earn a post");
   picker.onchange = async () => {
-    const file = picker.files[0];
+    const file = picker.files?.[0];
     picker.value = "";
     if (!file || !bag.posts) return;
     if (

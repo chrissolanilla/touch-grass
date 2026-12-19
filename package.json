@@ -2,11 +2,19 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "format": "prettier --write public/*.{js,html,css} *.js package.json",
-    "test": "node --test test.js",
-    "check": "prettier --check public/*.{js,html,css} *.js package.json"
+    "format": "prettier --write client public/*.html public/*.css *.js *.json",
+    "check": "tsc && prettier --check client public/*.html public/*.css *.js *.json",
+    "build": "tsc && node build.js",
+    "test": "node --experimental-strip-types --test test.js"
   },
   "devDependencies": {
     "prettier": "3.5.3"
+  },
+  "dependencies": {
+    "@types/three": "^0.178.0",
+    "esbuild": "^0.25.5",
+    "maplibre-gl": "^5.6.2",
+    "three": "^0.178.0",
+    "typescript": "^5.8.3"
   }
 }
