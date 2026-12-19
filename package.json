@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "format": "prettier --write public/*.{js,html,css} *.js package.json",
+    "test": "node --test test.js",
+    "check": "prettier --check public/*.{js,html,css} *.js package.json"
+  },
+  "devDependencies": {
+    "prettier": "3.5.3"
+  }
+}
