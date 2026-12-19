@@ -15,7 +15,7 @@ const get = (id: string) => document.getElementById(id)!;
 const target = get("target") as HTMLSelectElement,
   claim = get("claim") as HTMLButtonElement,
   gps = get("mode") as HTMLButtonElement;
-let player: Point = offset(stops[0], 0, -16),
+let player: Point = offset(stops[0], -19, -4),
   goal: Point | null = null,
   source = "Practice",
   message = "",
@@ -126,6 +126,7 @@ window.onkeydown = (e) => {
     document.querySelector("dialog")!.open
   )
     return;
+  if (e.target === target && k.startsWith("arrow")) return;
   e.preventDefault();
   goal = null;
   keys.add(k);
