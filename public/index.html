@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Touch Grass • Central Park</title>
+    <link rel="stylesheet" href="park.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <canvas aria-label="Central Park illustrated map, north up"></canvas>
+    <header>
+      <strong>✳ Touch Grass</strong><button id="mode">Use GPS</button>
+    </header>
+    <aside>
+      <span id="balance"></span
+      ><select aria-label="Track a landmark" id="target">
+        <option value="">Nearest stop</option>
+      </select>
+    </aside>
+    <footer>
+      <small id="status"></small>
+      <h2 id="place"></h2>
+      <p id="hint"></p>
+      <nav>
+        <button id="claim">Gather</button><button id="watch">▶ Feed</button
+        ><button id="upload">↑ Post</button>
+      </nav>
+      <input hidden type="file" accept="video/mp4,video/webm" />
+    </footer>
+    <dialog>
+      <video controls muted playsinline loop></video>
+      <nav>
+        <button id="close">Map</button><button id="next">Next · 1 play</button>
+      </nav>
+    </dialog>
+  </body>
+</html>
