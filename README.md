@@ -12,8 +12,11 @@ Open http://127.0.0.1:8080 with WebGL 2 and internet. Rebuild after edits. For s
 only `dist/` over HTTPS. Without the API posts are tab-only. `npm run format`, `npm run check`,
 `npm test`, `cargo fmt --check`, `cargo test`.
 
-- Tap the map or use WASD/arrows. North up. Movement is simulated even after Use GPS: a fresh browser
-  position replaces the spawn once. Requires permission on HTTPS or loopback. The browser estimate can
+- Tap the map to walk or use WASD to move relative to the camera. Hold left/right arrows to rotate
+  and up/down arrows to tilt. The view starts facing north.
+
+- Movement is simulated even after Use GPS: a fresh browser position replaces the spawn once.
+  Requires permission on HTTPS or loopback. The browser estimate can
   be approximate. No coordinates sent to the Rust server; OpenFreeMap receives tile requests revealing
   the area and IP. Mercator coverage stops at ±85.0511°. No routing, obstacle checks or proof of walking.
   Not for navigation.

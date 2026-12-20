@@ -1,6 +1,13 @@
-import { Map as World, type StyleSpecification, Marker } from "maplibre-gl";
+import {
+  Map as World,
+  type MapOptions,
+  type StyleSpecification,
+  Marker,
+} from "maplibre-gl";
+
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { Point, Stop } from "./game";
+
 const style: StyleSpecification = {
   version: 8,
   sources: {
@@ -86,19 +93,24 @@ const style: StyleSpecification = {
     },
   ],
 };
+
 export function createWorld(center: Point) {
-  const map = new World({
+  const options = {
     container: "world",
     center,
     style,
     zoom: 17.6,
     pitch: 58,
+    maxPitch: 85,
     interactive: false,
     attributionControl: false,
     canvasContextAttributes: { antialias: true },
-  });
-  return map;
+  } satisfies MapOptions;
+  //map libre can not do stuff above 90 degrees or else crash the client
+  options.maxPitch = Math.min(options.maxPitch, 85);
+  return new World(options);
 }
+
 export function pin(map: World, s: Stop) {
   const el = document.createElement("div");
   el.className = "pin";
