@@ -1,7 +1,7 @@
 import { spend, type Bag } from "./game.js";
 export function connectFeed(bag: Bag, notify: (message: string) => void) {
   const video = document.querySelector("video")!,
-    dialog = document.querySelector("dialog")!,
+    dialog = document.querySelector<HTMLDialogElement>("#feed")!,
     picker = document.querySelector("input")!;
   let clips = ["bloom.webm", "orbit.webm", "sunset.webm"],
     index = -1,

@@ -16,7 +16,8 @@ import { connectFeed } from "./feed";
 const get = (id: string) => document.getElementById(id)!;
 const target = get("target") as HTMLSelectElement,
   claim = get("claim") as HTMLButtonElement,
-  gps = get("mode") as HTMLButtonElement;
+  gps = get("mode") as HTMLButtonElement,
+  profileMenu = get("profile-menu") as HTMLDialogElement;
 
 let player: Point = offset(stops[0], -19, -4),
   goal: Point | null = null,
@@ -32,6 +33,7 @@ function notify(text: string) {
   until = Date.now() + 3500;
 }
 
+get("avatar").onclick = () => profileMenu.showModal();
 connectFeed(bag, notify);
 get("error").textContent = "Loading world · WebGL 2 required";
 
@@ -137,7 +139,7 @@ window.onkeydown = (e) => {
     e.altKey ||
     e.ctrlKey ||
     e.metaKey ||
-    document.querySelector("dialog")!.open
+    document.querySelector("dialog[open]")
   )
     return;
   e.preventDefault();
@@ -223,7 +225,7 @@ function hud() {
 
 let last = performance.now();
 function frame(t: number) {
-  if (!document.querySelector("dialog")!.open)
+  if (!document.querySelector("dialog[open]"))
     walk(Math.min(0.15, (t - last) / 1000));
   last = t;
   requestAnimationFrame(frame);

@@ -39,10 +39,14 @@ nav {
 header {
   top: 14px;
 }
-strong {
-  font-size: 23px;
-  letter-spacing: -1px;
-  text-shadow: 0 2px white;
+#avatar {
+  width: 44px;
+  padding: 0;
+  background: #ffcd47;
+}
+#avatar svg {
+  display: block;
+  width: 100%;
 }
 aside {
   top: 69px;
@@ -115,6 +119,27 @@ dialog {
 dialog::backdrop {
   background: #0b232ae6;
 }
+#profile-menu {
+  width: min(92%, 340px);
+  padding: 14px;
+}
+#profile-menu form,
+#profile-menu > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#profile-menu form button {
+  width: 44px;
+  padding: 0;
+  font-size: 22px;
+}
+#profile-menu > button {
+  width: 100%;
+  margin-top: 8px;
+  background: #8ae0bc;
+  text-align: left;
+}
 video {
   width: 100%;
   height: 72dvh;
@@ -164,9 +189,4 @@ video {
 }
 #world .maplibregl-canvas {
   touch-action: none;
-}
-@media (max-width: 390px) {
-  strong {
-    font-size: 18px;
-  }
 }

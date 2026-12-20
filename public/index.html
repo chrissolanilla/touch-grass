@@ -15,8 +15,30 @@
       <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
     </div>
     <header>
-      <strong>✳ Touch Grass</strong><button id="debug">Debug</button
-      ><button id="mode">Use GPS</button>
+      <button
+        id="avatar"
+        aria-label="Open profile menu"
+        aria-haspopup="dialog"
+        aria-controls="profile-menu"
+      >
+        <svg
+          viewBox="0 0 20 20"
+          aria-hidden="true"
+          shape-rendering="crispEdges"
+        >
+          <path
+            fill="currentColor"
+            d="M3 1h4v1h2v1h2V2h2V1h4v3h-2v1h-4v1h3v1h2v2h1v3h-1v3h-2v1h2v1h2v3H2v-3h2v-1h2v-1H4v-3H3V9h1V7h2V6h3V5H5V4H3z"
+          />
+          <path fill="#92ec51" d="M4 2h3v1h2v1H6V3H4zM16 2h-3v1h-2v1h3V3h2z" />
+          <path fill="#39b48a" d="M5 8h2V7h6v1h2v2H5z" />
+          <path fill="#8ae0bc" d="M4 10h12v1H4z" />
+          <path fill="#fff9df" d="M7 12h2v2H7zM11 12h2v2h-2z" />
+          <path fill="#ff783d" d="M3 20v-2h2v-1h3v1h4v-1h3v1h2v2z" />
+        </svg>
+      </button>
+      <button id="debug">Debug</button>
+      <button id="mode">Use GPS</button>
     </header>
     <aside>
       <span id="balance"></span
@@ -39,11 +61,21 @@
       </nav>
       <input hidden type="file" accept="video/mp4,video/webm" />
     </footer>
-    <dialog>
+    <dialog id="feed">
       <video controls muted playsinline loop></video>
       <nav>
         <button id="close">Map</button><button id="next">Next · 1 play</button>
       </nav>
+    </dialog>
+    <dialog id="profile-menu" aria-labelledby="profile-title" closedby="any">
+      <form method="dialog">
+        <h2 id="profile-title">Profile menu</h2>
+        <button aria-label="Close profile menu">×</button>
+      </form>
+      <button>View profile <small>(TODO)</small></button>
+      <button>Customize character <small>(TODO)</small></button>
+      <button>Add friends <small>(TODO)</small></button>
+      <button>Settings <small>(TODO)</small></button>
     </dialog>
   </body>
 </html>
