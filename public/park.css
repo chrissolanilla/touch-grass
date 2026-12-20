@@ -54,7 +54,6 @@ footer,
 dialog {
   background: var(--paper);
   border: 2px solid var(--ink);
-  box-shadow: 0 4px var(--ink);
   padding: 10px;
   color: inherit;
   font: bold 14px system-ui;
@@ -91,6 +90,9 @@ button {
 }
 nav button {
   flex: 1;
+}
+footer button {
+  box-shadow: 0 4px var(--ink);
 }
 #claim,
 #next {
